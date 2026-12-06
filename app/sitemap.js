@@ -1,0 +1,1 @@
+export default function sitemap(){return ["tr","en","ar","bg","ru"].map(locale=>({url:`https://metinbarut.com/${locale}`,lastModified:new Date()}));}
