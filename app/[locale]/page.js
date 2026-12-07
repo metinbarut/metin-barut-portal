@@ -6,6 +6,7 @@ import { PROJECTS_QUERY, POSTS_QUERY, EXPERIENCES_QUERY, PROFILE_QUERY } from ".
 
 export const revalidate = 60;
 
+
 export default async function Home({ params }) {
   const { locale } = await params, c = t(locale);
   const [projects, posts, experience, profile] = await Promise.all([
