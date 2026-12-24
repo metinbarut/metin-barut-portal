@@ -1,3 +1,39 @@
-import Link from "next/link";import {sanityFetch} from "../../../lib/sanity";import {t} from "../../../lib/i18n";
-export const revalidate=60;
-export default async function Writing({params}){const {locale}=await params;const posts=await sanityFetch(`*[_type=="post" && defined(publishedAt)]|order(publishedAt desc){_id,"title":coalesce(title[$locale],title.en),"slug":slug.current,"excerpt":coalesce(excerpt[$locale],excerpt.en),publishedAt,category}`,{locale});const c=t(locale);return <main className="shell" style={{paddingTop:60}}><Link href={`/${locale}`} className="accent">← Metin Barut</Link><div className="kicker" style={{marginTop:50}}>KNOWLEDGE FEED</div><h1>{c.writing}</h1>{(posts||[]).map(p=><article className="panel card" key={p._id} style={{marginBottom:16}}><div className="mono muted">{p.publishedAt?.slice(0,10)} · {p.category}</div><h2>{p.title}</h2><p className="muted">{p.excerpt}</p><Link className="accent" href={`/${locale}/writing/${p.slug}`}>{c.read} →</Link></article>)}</main>}
+import Link from "next/link";
+import SiteHeader from "../../../components/SiteHeader";
+import SiteFooter from "../../../components/SiteFooter";
+import { sanityFetch } from "../../../lib/sanity";
+import { t, locales } from "../../../lib/i18n";
+
+export const revalidate = 60;
+
+export default async function Writing({ params }) {
+  const { locale } = await params;
+  const c = t(locale);
+  const posts = await sanityFetch(`*[_type == "post" && defined(publishedAt)] | order(publishedAt desc){_id,"title":coalesce(title[$locale],title.en),"slug":slug.current,"excerpt":coalesce(excerpt[$locale],excerpt.en),publishedAt,category,tags}`, { locale });
+
+  return (
+    <main>
+      <SiteHeader locale={locale} locales={locales} copy={c} />
+      <section className="writing-page">
+        <div className="shell">
+          <Link className="kicker" href={`/${locale}`}>← Metin Barut</Link>
+          <h1>{c.writing}</h1>
+          {(posts || []).length ? (
+            <div className="writing-grid">
+              {posts.map((post) => (
+                <article className="post-card" key={post._id}>
+                  <div className="post-meta">{post.category || "Notes"} · {post.publishedAt?.slice(0, 10)}</div>
+                  <div><h3>{post.title}</h3><p>{post.excerpt}</p></div>
+                  <Link className="mono" href={`/${locale}/writing/${post.slug}`}>{c.read} →</Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="post-card"><p>{c.fallback} Create posts in Sanity Studio.</p></div>
+          )}
+        </div>
+      </section>
+      <SiteFooter locale={locale} />
+    </main>
+  );
+}
