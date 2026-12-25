@@ -2,23 +2,16 @@ import Link from "next/link";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
 import { sanityFetch } from "../../../lib/sanity";
-<<<<<<< HEAD
 import { ALL_POSTS_QUERY } from "../../../lib/queries";
 import { getSite } from "../../../lib/content";
-=======
-import { t, locales } from "../../../lib/i18n";
 import { alternatesFor } from "../../../lib/seo";
->>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-<<<<<<< HEAD
-  return { title: (await getSite(locale)).texts.writing };
-=======
-  return { alternates: alternatesFor(locale, "/writing") };
->>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
+  const { texts } = await getSite(locale);
+  return { title: texts.writing, alternates: alternatesFor(locale, "/writing") };
 }
 
 export default async function Writing({ params }) {
