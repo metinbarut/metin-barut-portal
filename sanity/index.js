@@ -1,1 +1,0 @@
-export { schemaTypes } from "./schemaTypes";

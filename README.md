@@ -3,7 +3,7 @@
 A multilingual personal portal and publishing system based on the supplied `cavdar-ortodonti` project structure:
 
 - **Frontend:** Next.js 15 App Router + React 18
-- **CMS:** Sanity Studio v3, maintained as a separate app (same pattern as the reference project)
+- **CMS:** Sanity Studio, a separate app in `studio/`
 - **Hosting:** GitHub + Vercel for the Next.js site; Sanity-hosted Studio (`*.sanity.studio`) is the simplest free/low-ops option
 - **Languages:** Turkish (`tr`), English (`en`), Arabic (`ar`), Bulgarian (`bg`), Russian (`ru`)
 - **Content:** profile, projects/demos, articles/feeds, career experience, site settings
@@ -37,36 +37,31 @@ The site has a static editorial fallback while Sanity is not configured. The CV 
 1. Sign in at [Sanity](https://www.sanity.io/manage).
 2. Create a **new project** named `Metin Barut Portal`, dataset `production`.
 3. Copy the project ID from the project settings.
-4. In the repository root, set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local`.
-5. In `studio/`, copy `.env.example` to `.env` and set the same project ID and dataset:
+4. In the repository root, set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local`, and set the same values in `studio/project.js`.
+5. Start the Studio:
    ```bash
    cd studio
-   cp .env.example .env
    npm install
    npm run dev
    ```
-6. Open `http://localhost:3333`, sign in, and create the first documents:
-   - **Profile:** name, localized headline and bio, email, LinkedIn, GitHub; attach CV and cover letter if desired.
-   - **Projects & Demos:** add only work that can be publicly described. Add repository/demo links and localized title/summary.
-   - **Articles & Feeds:** write a post, choose a feed category, add tags, localized title/excerpt and Portable Text body, then set `publishedAt`.
-   - **Career & Experience:** enter verified roles and dates from the CV.
+6. Open `http://localhost:3333` and sign in. **Site metinleri** holds every interface text, **Profil** the about section, links, CV and cover letter; projects, papers, patents, experience and articles have their own lists.
 7. Add every deployed website origin to Sanity project's **API → CORS origins** (for example `http://localhost:3000` and `https://metinbarut.com`). Do not enable credentials unless needed.
 
 **Important:** the reference clinic's Sanity project ID (`1ff98kb7`) is intentionally not reused. Create a separate project so personal content, permissions, and billing remain independent.
 
-### Optional CV-derived starter content import
+### Starter content import
 
-A starter NDJSON file contains the profile and career timeline transcribed from the supplied CV (Turkish and English summaries; other locales fall back to English). After creating the project and dataset, import it once:
+`seed/initial-content.ndjson` contains the current site texts, the profile, seven career entries and three projects. Import it from `studio/`:
 
 ```bash
-npx sanity dataset import seed/initial-content.ndjson production
+npx sanity dataset import ../seed/initial-content.ndjson production --missing
 ```
 
-The documents use fixed IDs (`metin-profile`, `exp-*`). Import only once into a fresh personal dataset; if you already created/edited these IDs in Studio, do not re-import over your edits. The CV and cover-letter PDFs are already copied to the website's `public/` directory.
+The documents use fixed IDs (`siteSettings`, `metin-profile`, `exp-*`, `project-*`). `--missing` skips IDs that already exist, so edits made in Studio are kept.
 
 ### Localization model
 
-Every editorial title/summary field has five locale fields. The website uses the requested locale and falls back to English when a translation is empty. Translate and review professional claims before publishing; the starter's translated interface labels are initial copy, not legal/official translations.
+Texts have one field per locale. An empty field falls back to the default in `lib/i18n.js` for interface texts and the profile, and to English for projects, experience, papers and patents. Articles are written in one main language with optional translations. Review translations and professional claims before publishing.
 
 ## 4. Deploy Sanity Studio
 
@@ -94,7 +89,7 @@ git remote add origin https://github.com/metinbarut/metinbarut-portal.git
 git push -u origin main
 ```
 
-If you choose a different GitHub owner/repository, update the remote command accordingly. Do not commit `.env.local`, `studio/.env`, API tokens, or secrets.
+If you choose a different GitHub owner/repository, update the remote command accordingly. Do not commit `.env.local`, API tokens, or secrets.
 
 ## 6. Deploy Next.js on Vercel
 
@@ -157,7 +152,7 @@ npm run build
 cd studio && npm run build
 ```
 
-If the frontend build reports missing Sanity configuration, confirm the root `.env.local` variables. If Studio cannot connect, check `studio/.env`, project ID, dataset, and that the CLI user has access to the Sanity project.
+If the frontend build reports missing Sanity configuration, confirm the root `.env.local` variables. If Studio cannot connect, check the project ID and dataset in `studio/project.js`, and that the CLI user has access to the Sanity project.
 
 ## 11. Free-tier and operational notes
 
