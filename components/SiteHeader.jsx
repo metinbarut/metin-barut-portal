@@ -1,43 +1,40 @@
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { locales } from "../lib/i18n";
+import { getSite } from "../lib/content";
 
-export default function SiteHeader({ locale, locales, copy }) {
-  const researchLabel = {
-    tr: "Araştırma",
-    ar: "الأبحاث",
-    bg: "Изследвания",
-    ru: "Исследования",
-  }[locale] || "Research";
+export default async function SiteHeader({ locale }) {
+  const { texts, profile } = await getSite(locale);
   const nav = [
-    [copy.nav.about, "about"],
-    [copy.nav.work, "work"],
-    [copy.nav.writing, "writing"],
-    [researchLabel, "research"],
-    [copy.nav.experience, "experience"],
+    [texts.navAbout, "about"],
+    [texts.navWork, "work"],
+    [texts.navResearch, "research"],
+    [texts.navWriting, "writing"],
+    [texts.navExperience, "experience"],
   ];
 
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href={`/${locale}`} className="brand" aria-label="Metin Barut home">
+        <Link href={`/${locale}`} className="brand" aria-label={profile.name}>
           <span>MB</span><i aria-hidden="true" />
         </Link>
-        <nav className="main-nav" aria-label="Primary navigation">
+        <nav className="main-nav" aria-label={texts.menu}>
           {nav.map(([label, id]) => (
             <a key={id} href={`/${locale}#${id}`}>{label}</a>
           ))}
         </nav>
         <details className="mobile-menu">
-          <summary aria-label="Open navigation">Menu <span aria-hidden="true">+</span></summary>
-          <nav className="mobile-menu-links" aria-label="Mobile navigation">
+          <summary>{texts.menu} <span aria-hidden="true">+</span></summary>
+          <nav className="mobile-menu-links" aria-label={texts.menu}>
             {nav.map(([label, id]) => (
               <a key={id} href={`/${locale}#${id}`}>{label}</a>
             ))}
-            <a href={`/${locale}#contact`}>{copy.nav.contact}</a>
+            <a href={`/${locale}#contact`}>{texts.navContact}</a>
           </nav>
         </details>
         <div className="header-actions">
-          <a className="header-contact" href={`/${locale}#contact`}>{copy.nav.contact}</a>
+          <a className="header-contact" href={`/${locale}#contact`}>{texts.navContact}</a>
           <LanguageSwitcher locale={locale} locales={locales} />
         </div>
       </div>

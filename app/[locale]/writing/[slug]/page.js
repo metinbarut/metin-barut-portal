@@ -1,32 +1,42 @@
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
-import { sanityFetch } from "../../../../lib/sanity";
 import { POST_QUERY } from "../../../../lib/queries";
-import { t, locales } from "../../../../lib/i18n";
+import { imageUrl, sanityFetch } from "../../../../lib/sanity";
+import { getSite } from "../../../../lib/content";
 import SiteHeader from "../../../../components/SiteHeader";
 import SiteFooter from "../../../../components/SiteFooter";
 
 export const revalidate = 60;
+
+const components = {
+  types: {
+    image: ({ value }) =>
+      // eslint-disable-next-line @next/next/no-img-element
+      value?.asset ? <img src={imageUrl(value)} alt={value.alt || ""} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} /> : null,
+  },
+};
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const post = await sanityFetch(POST_QUERY, { slug, locale });
   return post ? {
     title: post.title,
-    description: post.excerpt,
-  } : { title: "Article not found" };
+    description: post.excerpt || post.lead,
+  } : { title: (await getSite(locale)).texts.notFoundTitle };
 }
 
 export default async function Article({ params }) {
   const { locale, slug } = await params;
-  const c = t(locale);
-  const post = await sanityFetch(POST_QUERY, { slug, locale });
+  const [{ texts }, post] = await Promise.all([
+    getSite(locale),
+    sanityFetch(POST_QUERY, { slug, locale }),
+  ]);
 
   if (!post) {
     return (
       <main>
-        <SiteHeader locale={locale} locales={locales} copy={c} />
-        <section className="article-page"><div className="shell"><div className="kicker">404 / Article</div><h1>Article not found</h1><p className="muted">The article may have been unpublished or moved.</p><Link className="btn btn-primary" href={`/${locale}/writing`}>← {c.writing}</Link></div></section>
+        <SiteHeader locale={locale} />
+        <section className="article-page"><div className="shell"><div className="kicker">404</div><h1>{texts.notFoundTitle}</h1><p className="muted">{texts.notFoundText}</p><Link className="btn btn-primary" href={`/${locale}/writing`}>← {texts.writing}</Link></div></section>
         <SiteFooter locale={locale} />
       </main>
     );
@@ -34,14 +44,14 @@ export default async function Article({ params }) {
 
   return (
     <main>
-      <SiteHeader locale={locale} locales={locales} copy={c} />
+      <SiteHeader locale={locale} />
       <article className="article-page">
         <div className="shell">
-          <Link className="kicker" href={`/${locale}/writing`}>← {c.writing}</Link>
-          <div className="kicker" style={{ marginTop: 52 }}>{post.category || "Article"} · {post.publishedAt?.slice(0, 10)}</div>
-          <h1>{post.title}</h1>
-          <p className="excerpt">{post.excerpt}</p>
-          <div className="prose"><PortableText value={post.body || []} /></div>
+          <Link className="kicker" href={`/${locale}/writing`}>← {texts.writing}</Link>
+          <div className="kicker" lang={post.category ? "en" : undefined} style={{ marginTop: 52 }}>{post.category || texts.note} · {post.publishedAt?.slice(0, 10)}</div>
+          <h1 dir="auto">{post.title}</h1>
+          {post.excerpt && <p className="excerpt" dir="auto">{post.excerpt}</p>}
+          <div className="prose" dir="auto"><PortableText value={post.body || []} components={components} /></div>
         </div>
       </article>
       <SiteFooter locale={locale} />

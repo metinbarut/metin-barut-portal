@@ -2,34 +2,42 @@ import Link from "next/link";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
 import { sanityFetch } from "../../../lib/sanity";
-import { t, locales } from "../../../lib/i18n";
+import { ALL_POSTS_QUERY } from "../../../lib/queries";
+import { getSite } from "../../../lib/content";
 
 export const revalidate = 60;
 
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return { title: (await getSite(locale)).texts.writing };
+}
+
 export default async function Writing({ params }) {
   const { locale } = await params;
-  const c = t(locale);
-  const posts = await sanityFetch(`*[_type == "post" && defined(publishedAt)] | order(publishedAt desc){_id,"title":coalesce(title[$locale],title.en),"slug":slug.current,"excerpt":coalesce(excerpt[$locale],excerpt.en),publishedAt,category,tags}`, { locale });
+  const [{ texts, profile }, posts] = await Promise.all([
+    getSite(locale),
+    sanityFetch(ALL_POSTS_QUERY, { locale }),
+  ]);
 
   return (
     <main>
-      <SiteHeader locale={locale} locales={locales} copy={c} />
+      <SiteHeader locale={locale} />
       <section className="writing-page">
         <div className="shell">
-          <Link className="kicker" href={`/${locale}`}>← Metin Barut</Link>
-          <h1>{c.writing}</h1>
+          <Link className="kicker" href={`/${locale}`}>← {profile.name}</Link>
+          <h1>{texts.writing}</h1>
           {(posts || []).length ? (
             <div className="writing-grid">
               {posts.map((post) => (
                 <article className="post-card" key={post._id}>
-                  <div className="post-meta">{post.category || "Notes"} · {post.publishedAt?.slice(0, 10)}</div>
-                  <div><h3>{post.title}</h3><p>{post.excerpt}</p></div>
-                  <Link className="mono" href={`/${locale}/writing/${post.slug}`}>{c.read} →</Link>
+                  <div className="post-meta" lang={post.category ? "en" : undefined}>{post.category || texts.note} · {post.publishedAt?.slice(0, 10)}</div>
+                  <div><h3 dir="auto">{post.title}</h3><p dir="auto">{post.excerpt}</p></div>
+                  <Link className="mono" href={`/${locale}/writing/${post.slug}`}>{texts.read} →</Link>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="post-card"><p>{c.fallback} Create posts in Sanity Studio.</p></div>
+            <div className="post-card"><p>{texts.emptyPosts}</p></div>
           )}
         </div>
       </section>

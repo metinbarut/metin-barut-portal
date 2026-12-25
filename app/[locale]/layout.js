@@ -1,4 +1,5 @@
 import { locales } from "../../lib/i18n";
+import { getSite } from "../../lib/content";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -6,9 +7,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const names = { tr: "Türkçe", en: "English", ar: "العربية", bg: "Български", ru: "Русский" };
+  const { texts, profile } = await getSite(locale);
   return {
-    title: `Metin Barut | ${names[locale] || names.en}`,
+    title: { absolute: texts.seoTitle, template: `%s | ${profile.name}` },
+    description: texts.seoDescription,
+    openGraph: { type: "website", siteName: profile.name, title: texts.seoTitle, description: texts.seoDescription },
     alternates: {
       canonical: `https://metinbarut.com/${locale}`,
       languages: Object.fromEntries(locales.map((item) => [item, `https://metinbarut.com/${item}`])),
