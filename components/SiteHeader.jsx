@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
+import MobileMenu from "./MobileMenu";
 import { locales } from "../lib/i18n";
 import { getSite } from "../lib/content";
 
@@ -24,15 +25,10 @@ export default async function SiteHeader({ locale }) {
             <a key={id} href={`/${locale}#${id}`}>{label}</a>
           ))}
         </nav>
-        <details className="mobile-menu">
-          <summary>{texts.menu} <span aria-hidden="true">+</span></summary>
-          <nav className="mobile-menu-links" aria-label={texts.menu}>
-            {nav.map(([label, id]) => (
-              <a key={id} href={`/${locale}#${id}`}>{label}</a>
-            ))}
-            <a href={`/${locale}#contact`}>{texts.navContact}</a>
-          </nav>
-        </details>
+        <MobileMenu
+          label={texts.menu}
+          links={[...nav, [texts.navContact, "contact"]].map(([label, id]) => [label, `/${locale}#${id}`])}
+        />
         <div className="header-actions">
           <a className="header-contact" href={`/${locale}#contact`}>{texts.navContact}</a>
           <LanguageSwitcher locale={locale} locales={locales} />

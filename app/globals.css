@@ -5,7 +5,8 @@
 @tailwind utilities;
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Keeps in-page links clear of the sticky header (76px plus its border). */
+html { scroll-behavior: smooth; scroll-padding-top: 77px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: Manrope, system-ui, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, select { font: inherit; }
@@ -16,18 +17,18 @@ button, select { font: inherit; }
 .serif { font-family: Newsreader, Georgia, serif; }
 
 .site-header { position: sticky; top: 0; z-index: 30; background: rgba(246,243,237,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.header-inner { position: relative; height: 76px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 800; letter-spacing: -.05em; }
 .brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
 .main-nav { display: flex; gap: 28px; font-size: 13px; font-weight: 700; }
 .main-nav a { position: relative; }
 .main-nav a::after { content:""; position:absolute; left:0; right:100%; bottom:-7px; height:2px; background:var(--terracotta); transition:.2s; }
 .main-nav a:hover::after { right:0; }
-.mobile-menu { display:none; position:relative; }
+.mobile-menu { display:none; }
 .mobile-menu summary { list-style:none; cursor:pointer; border:1px solid var(--line); padding:9px 12px; font:500 11px 'DM Mono',monospace; text-transform:uppercase; }
 .mobile-menu summary::-webkit-details-marker { display:none; }
 .mobile-menu summary span { color:var(--terracotta); margin-left:8px; }
-.mobile-menu-links { position:absolute; right:0; top:calc(100% + 12px); z-index:40; width:min(240px,calc(100vw - 40px)); padding:10px; border:1px solid var(--line); background:var(--paper); box-shadow:0 16px 40px rgba(20,32,42,.14); display:flex; flex-direction:column; }
+.mobile-menu-links { position:absolute; inset-inline-end:20px; top:calc(100% + 8px); max-height:calc(100dvh - 100px); overflow-y:auto; z-index:40; width:min(240px,calc(100vw - 40px)); padding:10px; border:1px solid var(--line); background:var(--paper); box-shadow:0 16px 40px rgba(20,32,42,.14); display:flex; flex-direction:column; }
 .mobile-menu-links a { padding:12px; font-size:13px; font-weight:700; }
 .mobile-menu-links a:hover { background:var(--paper-alt); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
