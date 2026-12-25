@@ -3,6 +3,7 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import { t, locales } from "../../lib/i18n";
 import { sanityFetch } from "../../lib/sanity";
+import { alternatesFor } from "../../lib/seo";
 import { PROJECTS_QUERY, POSTS_QUERY, EXPERIENCES_QUERY, PROFILE_QUERY } from "../../lib/queries";
 
 export const revalidate = 60;
@@ -17,6 +18,11 @@ const researchCopy = {
   bg: { title: "Изследвания и интелектуална собственост", papers: "Научни публикации", patents: "Патенти", emptyPapers: "Тук ще се показват публикации и връзки към тях.", emptyPatents: "Тук ще се показват патенти и връзки към тях.", view: "Виж подробности" },
   ru: { title: "Исследования и интеллектуальная собственность", papers: "Научные публикации", patents: "Патенты", emptyPapers: "Здесь появятся публикации и ссылки на них.", emptyPatents: "Здесь появятся сведения о патентах и ссылки на них.", view: "Подробнее" },
 };
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale) };
+}
 
 export default async function Home({ params }) {
   const { locale } = await params;

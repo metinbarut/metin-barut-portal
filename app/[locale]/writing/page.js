@@ -3,8 +3,14 @@ import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
 import { sanityFetch } from "../../../lib/sanity";
 import { t, locales } from "../../../lib/i18n";
+import { alternatesFor } from "../../../lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale, "/writing") };
+}
 
 export default async function Writing({ params }) {
   const { locale } = await params;
