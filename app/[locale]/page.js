@@ -199,7 +199,7 @@ export default async function Home({ params }) {
         <div className="shell section">
           <div><div className="kicker">06 / Contact</div><h2>{c.contact}</h2></div>
           <div className="contact-actions">
-            <a className="btn" href="mailto:mbarut@gmail.com">mbarut@gmail.com ↗</a>
+            <a className="btn" href={`mailto:${profile?.email || "mbarut@gmail.com"}`}>{profile?.email || "mbarut@gmail.com"} ↗</a>
             <a className="btn" href="/Metin_Barut_Cover_Letter_Nov.pdf">{c.letter} ↓</a>
           </div>
         </div>
