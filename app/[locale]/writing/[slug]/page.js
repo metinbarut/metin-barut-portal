@@ -1,8 +1,14 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { POST_QUERY } from "../../../../lib/queries";
+<<<<<<< HEAD
 import { imageUrl, sanityFetch } from "../../../../lib/sanity";
 import { getSite } from "../../../../lib/content";
+=======
+import { t, locales } from "../../../../lib/i18n";
+import { alternatesFor } from "../../../../lib/seo";
+>>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
 import SiteHeader from "../../../../components/SiteHeader";
 import SiteFooter from "../../../../components/SiteFooter";
 
@@ -18,15 +24,22 @@ const components = {
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
-  const post = await sanityFetch(POST_QUERY, { slug, locale });
+  const post = await sanityFetch(POST_QUERY, { slug, locale }, { throwOnError: true });
   return post ? {
     title: post.title,
+<<<<<<< HEAD
     description: post.excerpt || post.lead,
   } : { title: (await getSite(locale)).texts.notFoundTitle };
+=======
+    description: post.excerpt,
+    alternates: alternatesFor(locale, `/writing/${slug}`),
+  } : { title: "Article not found" };
+>>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
 }
 
 export default async function Article({ params }) {
   const { locale, slug } = await params;
+<<<<<<< HEAD
   const [{ texts }, post] = await Promise.all([
     getSite(locale),
     sanityFetch(POST_QUERY, { slug, locale }),
@@ -41,6 +54,12 @@ export default async function Article({ params }) {
       </main>
     );
   }
+=======
+  const c = t(locale);
+  const post = await sanityFetch(POST_QUERY, { slug, locale }, { throwOnError: true });
+
+  if (!post) notFound();
+>>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
 
   return (
     <main>

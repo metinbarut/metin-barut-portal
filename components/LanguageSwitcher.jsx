@@ -1,15 +1,19 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 /** Client-side language selector; event handlers must live in a Client Component. */
 export default function LanguageSwitcher({ locale, locales }) {
   const router = useRouter();
+  const pathname = usePathname();
 
   function handleChange(event) {
     const nextLocale = event.target.value;
     if (nextLocale && nextLocale !== locale) {
-      router.push(`/${nextLocale}`);
+      // Keep the rest of the address so the reader stays on the same page.
+      const rest = pathname.split("/").slice(2).join("/");
+      const { search, hash } = window.location;
+      router.push(`/${nextLocale}${rest ? `/${rest}` : ""}${search}${hash}`);
     }
   }
 

@@ -3,11 +3,21 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import { getSite } from "../../lib/content";
 import { sanityFetch } from "../../lib/sanity";
+<<<<<<< HEAD
 import { PROJECTS_QUERY, POSTS_QUERY, EXPERIENCES_QUERY, PUBLICATIONS_QUERY, PATENTS_QUERY } from "../../lib/queries";
+=======
+import { alternatesFor } from "../../lib/seo";
+import { PROJECTS_QUERY, POSTS_QUERY, EXPERIENCES_QUERY, PROFILE_QUERY } from "../../lib/queries";
+>>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
 
 export const revalidate = 60;
 
 const pad = (number) => String(number).padStart(2, "0");
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return { alternates: alternatesFor(locale) };
+}
 
 export default async function Home({ params }) {
   const { locale } = await params;
@@ -185,8 +195,13 @@ export default async function Home({ params }) {
         <div className="shell section">
           <div><div className="kicker">06 / {texts.contactKicker}</div><h2>{texts.contact}</h2></div>
           <div className="contact-actions">
+<<<<<<< HEAD
             <a className="btn" href={`mailto:${profile.email}`}>{profile.email} ↗</a>
             <a className="btn" href={profile.coverLetterUrl}>{texts.letter} ↓</a>
+=======
+            <a className="btn" href={`mailto:${profile?.email || "mbarut@gmail.com"}`}>{profile?.email || "mbarut@gmail.com"} ↗</a>
+            <a className="btn" href="/Metin_Barut_Cover_Letter_Nov.pdf">{c.letter} ↓</a>
+>>>>>>> e0a06ed1de57b54e23e74b6754659e1030c3a1d8
           </div>
         </div>
       </section>
