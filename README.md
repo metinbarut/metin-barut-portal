@@ -11,6 +11,8 @@ A multilingual personal portal and publishing system based on the supplied `cavd
 
 The existing reference project is Next.js 15.0.3 / React 18 / Sanity 3 and uses locale-prefixed routes, a standalone Sanity Studio, and GROQ. This starter follows that shape, but separates the personal-site schemas and removes the reference site's hard-coded Sanity project ID.
 
+Product requirements, architecture and open issues (in Turkish): [docs/gereksinimler-ve-tasarim.md](docs/gereksinimler-ve-tasarim.md).
+
 ## 1. Requirements
 
 - Node.js 22.12+ recommended (current Sanity CLI requirement)
