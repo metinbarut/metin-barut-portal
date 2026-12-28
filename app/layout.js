@@ -1,7 +1,8 @@
 import "./globals.css";
+import { SITE_URL } from "../lib/seo";
 
 export const metadata = {
-  metadataBase: new URL("https://metinbarut.com"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Metin Barut | Technology, Product & AI", template: "%s | Metin Barut" },
   description: "Technology and product leadership across edge-cloud systems, distributed architecture and hybrid AI.",
   openGraph: {
