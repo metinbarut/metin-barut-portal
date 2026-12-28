@@ -36,12 +36,12 @@ Durumlar: **Var** (yayında), **Kısmen** (çalışıyor, eksiği var), **İçer
 | N1 | Studio'da yayımlanan değişiklik, yeniden yayına alma gerekmeden siteye yansır. | Var: sayfalar 60 saniyede bir yenilenebilir |
 | N2 | Sanity'ye ulaşılamazsa ana sayfa ve yazı listesi varsayılan metinlerle açılır. | Var |
 | N3 | Her sayfanın kendi canonical ve hreflang adresi olur, site haritası yazıları içerir. | Var: adresler `www.metinbarut.com` kullanır |
-| N7 | Site, Edge AI ve Hybrid Edge Cloud uzmanlıklarını beş dilde başlık, açıklama, ana başlık ve yapısal veride (schema.org `ProfilePage`) belirtir. | Var: canlı metinler Sanity'deki kayda bağlıdır |
-| N8 | Bağlantı paylaşıldığında görsel çıkar. | Var: tüm sayfalarda aynı görsel |
-| N9 | Ziyaretler çerezsiz ölçülür. | Var: Vercel Web Analytics |
 | N4 | Menü telefonda ekrana sığar ve bağlantı seçince, dışına dokununca ya da Escape ile kapanır. | Var: gerçek telefonda denenmedi |
 | N5 | Gizli anahtar depoya girmez. | Var: Sanity proje kimliği ve veri kümesi adı herkese açık değerlerdir |
 | N6 | Mesleki iddialar doğrulanabilir olur. Yayın, patent ve yazı uydurulmaz. | Süreç kuralı |
+| N7 | Site, Edge AI ve Hybrid Edge Cloud uzmanlıklarını beş dilde başlık, açıklama, ana başlık ve yapısal veride (schema.org `ProfilePage`) belirtir. | Var: canlı metinler Sanity'deki kayda bağlıdır |
+| N8 | Bağlantı paylaşıldığında görsel çıkar. | Var: tüm sayfalarda aynı görsel |
+| N9 | Ziyaretler çerezsiz ölçülür. | Var: Vercel Web Analytics |
 
 ## 3. Mimari
 
