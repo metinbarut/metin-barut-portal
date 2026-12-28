@@ -36,6 +36,9 @@ Durumlar: **Var** (yayında), **Kısmen** (çalışıyor, eksiği var), **İçer
 | N1 | Studio'da yayımlanan değişiklik, yeniden yayına alma gerekmeden siteye yansır. | Var: sayfalar 60 saniyede bir yenilenebilir |
 | N2 | Sanity'ye ulaşılamazsa ana sayfa ve yazı listesi varsayılan metinlerle açılır. | Var |
 | N3 | Her sayfanın kendi canonical ve hreflang adresi olur, site haritası yazıları içerir. | Var: adresler `www.metinbarut.com` kullanır |
+| N7 | Site, Edge AI ve Hybrid Edge Cloud uzmanlıklarını beş dilde başlık, açıklama, ana başlık ve yapısal veride (schema.org `ProfilePage`) belirtir. | Var: canlı metinler Sanity'deki kayda bağlıdır |
+| N8 | Bağlantı paylaşıldığında görsel çıkar. | Var: tüm sayfalarda aynı görsel |
+| N9 | Ziyaretler çerezsiz ölçülür. | Var: Vercel Web Analytics |
 | N4 | Menü telefonda ekrana sığar ve bağlantı seçince, dışına dokununca ya da Escape ile kapanır. | Var: gerçek telefonda denenmedi |
 | N5 | Gizli anahtar depoya girmez. | Var: Sanity proje kimliği ve veri kümesi adı herkese açık değerlerdir |
 | N6 | Mesleki iddialar doğrulanabilir olur. Yayın, patent ve yazı uydurulmaz. | Süreç kuralı |
@@ -102,7 +105,7 @@ Başlangıç içeriği `seed/initial-content.ndjson` dosyasındadır: site metin
 | Yazı sayfasının üst ve alt bilgisi `layout.js` içindedir | `not-found.js` dil bilgisini almaz, sunucu bileşenlerini de kendisi gösteremez |
 | Başlangıç içeriği `--missing` ile aktarılır | Studio'da yapılan düzenlemelerin üzerine yazılmaz |
 
-**Görünüm:** Açık kâğıt rengi zemin, lacivert ve kiremit vurgular. Renkler `styles/tokens.css`, sınıflar `app/globals.css` dosyasındadır. Yazı tipleri Manrope, Newsreader ve DM Mono'dur, Google Fonts'tan yüklenir. Düzen 900 ve 560 piksel genişlikte değişir.
+**Görünüm:** Açık kâğıt rengi zemin, lacivert ve kiremit vurgular. Renkler `styles/tokens.css`, sınıflar `app/globals.css` dosyasındadır. Yazı tipleri Manrope, Newsreader ve DM Mono'dur, derleme sırasında indirilip siteyle birlikte sunulur. Düzen 900 ve 560 piksel genişlikte değişir.
 
 **Çalışma biçimi:** Değişiklikler `ui_updates` dalına işlenir ve pull request ile `main` dalına alınır. Birleştirmeyi Metin onaylar. Otomatik test yoktur; `npm run lint` ve `npm run build` elle çalıştırılır.
 

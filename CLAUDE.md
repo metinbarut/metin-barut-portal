@@ -23,7 +23,7 @@ There is no test suite. `next.config.mjs` sets `eslint.ignoreDuringBuilds`, so a
 
 ## Architecture
 
-**Routing and locales.** Every page lives under `app/[locale]/`. `middleware.js` redirects unprefixed paths to a locale chosen from `Accept-Language`, falling back to `en`; it skips `/api`, `/studio`, `/game` and static file extensions, so a new top-level path or public file type may need an exception there. `app/[locale]/layout.js` sets `lang` and `dir` (Arabic is RTL) on a wrapper `<div>`; the root `<html>` is always `lang="en"`.
+**Routing and locales.** Every page lives under `app/[locale]/`. `middleware.js` redirects unprefixed paths to a locale chosen from `Accept-Language`, falling back to `en`; it skips `/_vercel` (Web Analytics), `/api`, `/studio`, `/game` and static file extensions, so a new top-level path or public file type may need an exception there. `app/[locale]/layout.js` is the root layout (there is no `app/layout.js`), so `<html>` carries the page's own `lang` and `dir` (Arabic is RTL).
 
 **The locale list (`tr`, `ar`, `en`, `bg`, `ru`) is duplicated.** Adding or removing one means updating `lib/i18n.js`, `middleware.js`, `app/sitemap.js` and `studio/schemaTypes/locale.js`.
 
