@@ -105,7 +105,7 @@ Başlangıç içeriği `seed/initial-content.ndjson` dosyasındadır: site metin
 | Yazı sayfasının üst ve alt bilgisi `layout.js` içindedir | `not-found.js` dil bilgisini almaz, sunucu bileşenlerini de kendisi gösteremez |
 | Başlangıç içeriği `--missing` ile aktarılır | Studio'da yapılan düzenlemelerin üzerine yazılmaz |
 
-**Görünüm:** Açık kâğıt rengi zemin, lacivert ve kiremit vurgular. Renkler `styles/tokens.css`, sınıflar `app/globals.css` dosyasındadır. Yazı tipleri Manrope, Newsreader ve DM Mono'dur, derleme sırasında indirilip siteyle birlikte sunulur. Düzen 900 ve 560 piksel genişlikte değişir.
+**Görünüm:** Açık kâğıt rengi zemin, lacivert ve kiremit vurgular. Renkler `styles/tokens.css`, sınıflar `app/globals.css` dosyasındadır. Yazı tipleri Manrope, Newsreader ve DM Mono'dur, derleme sırasında indirilip siteyle birlikte sunulur. Düzen 900 ve 560 piksel genişlikte değişir. En küçük yazı 12 pikseldir; telefonda başlıklar 44, 34 ve 28 piksel olarak kademelenir.
 
 **Çalışma biçimi:** Değişiklikler `ui_updates` dalına işlenir ve pull request ile `main` dalına alınır. Birleştirmeyi Metin onaylar. Otomatik test yoktur; `npm run lint` ve `npm run build` elle çalıştırılır.
 
