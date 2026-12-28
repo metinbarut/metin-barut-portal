@@ -3,7 +3,7 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import { getSite } from "../../lib/content";
 import { sanityFetch } from "../../lib/sanity";
-import { alternatesFor } from "../../lib/seo";
+import { alternatesFor, profileJsonLd } from "../../lib/seo";
 import { PROJECTS_QUERY, POSTS_QUERY, EXPERIENCES_QUERY, PUBLICATIONS_QUERY, PATENTS_QUERY } from "../../lib/queries";
 
 export const revalidate = 60;
@@ -34,6 +34,7 @@ export default async function Home({ params }) {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profileJsonLd(locale, texts, profile) }} />
       <SiteHeader locale={locale} />
 
       <section className="hero">
